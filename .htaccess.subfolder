@@ -1,0 +1,19 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Konfigurasi untuk aplikasi di SUBFOLDER
+    # Contoh: https://domain.com/eraportmhs
+    # 
+    # Cara penggunaan:
+    # 1. Rename file ini menjadi .htaccess
+    # 2. Ganti "eraportmhs" dengan nama folder aplikasi Anda
+    # 3. Pastikan folder aplikasi berada di subfolder hosting
+    
+    RewriteBase /eraportmhs/
+    
+    RewriteCond %{REQUEST_URI} !^/eraportmhs/public/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ eraportmhs/public/$1 [L]
+</IfModule>
+

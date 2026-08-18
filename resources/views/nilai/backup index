@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siswa</title>
+    @include('csss')
+</head>
+<body>
+@include('navbar')
+<div class="container mt-5 pt-5">
+        <form action="/nilai/mapel/" method="get">
+        <select class="form-select" name="mapel" required>
+                    <option value="#">Pilih Mata Pelajaran</option>
+                    <?php foreach ($mapel as $row) : 
+                    ?>
+                        <option value="<?= $row['id_mapel'] ?>"><b><?= $row['namamapel'] ?></b></option>
+
+                    <?php endforeach; ?>
+                </select>
+           <button class="btn btn-primary mt-3" type="submit">Input Nilai</button>     
+        </form>
+</div>
+@include('js')    
+</body>
+</html>

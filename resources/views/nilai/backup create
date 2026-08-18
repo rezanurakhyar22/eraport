@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siswa</title>
+    @include('csss')
+</head>
+<body>
+@include('navbar')
+<div class="container mt-5 pt-5">
+      <h4><?php foreach($mapels as $mapel){ ?>
+          Masukkan Nilai  <?= $mapel['namamapel'];?>
+        <?php } ?></h4>
+     <a href="/nilai" class="btn btn-danger">Kembali</a>
+     
+<table class="table table-striped">
+    <tr>
+        <th class="text-center">NIS / NISN</th>
+        <th class="text-center">Nama Siswa</th>
+        <th class="text-center">Nilai Akhir</th>
+        <th class="text-center">Capaian Kompetensi Minimum</th>
+        <th class="text-center">Capaian Kompetensi Maximum</th>
+
+    </tr>
+   <form action="/nilai/store" method="post">
+    @csrf
+    <?php 
+    $no = 1;
+    foreach ($mapelnilai as $row) {
+        if(Auth::user()->id_kelas == $row['id_kelas']){
+     ?>  
+    <tr>
+        <td width="10%" class="text-center"><?= $row['nis'] ?></td>
+        <td width="20%"><?= $row['nama'] ?></td>
+        <td width="5%" class="text-center">
+            <input type="number" name="nilai_akhir[]" id="" class="form-control">
+        </td>
+        <td width="28%" class="text-center">
+            <input type="text" name="ckmin[]" id="" class="form-control">
+
+        </td>
+        <td width="28%" class="text-center">
+            <input type="text" name="ckmax[]" id="" class="form-control">
+
+
+        </td>
+        <input type="hidden" name="nis[]" id="" value="<?= $row['id_siswa']?>" placeholder="id_siswa">
+        <h4><?php foreach($mapels as $mapel){ ?>
+         <input type="hidden" name="id_mapel[]" id="" value="<?= $mapel['id_mapel']?>" placeholder="id_siswa">
+       
+        <?php } ?></h4>
+    </tr>
+
+    <?php $no++; }} ?>
+    <tr colspan="5">
+        <button class="btn btn-primary" type="submit">Simpan</button>
+    </tr>
+    </form> 
+</table>
+</div>
+@include('js')    
+</body>
+</html>

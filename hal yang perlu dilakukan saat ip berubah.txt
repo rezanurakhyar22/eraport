@@ -1,0 +1,6 @@
+Cara memastikan konsistensi saat IP berubah:
+Update file .env:
+   APP_URL=http://IP_BARU/eraportmhs
+Clear cache:
+   php artisan config:clear   
+php artisan cache:clear

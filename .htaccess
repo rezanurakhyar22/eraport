@@ -1,0 +1,34 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Redirect HTTPS to HTTP (jika server tidak support SSL)
+    # Ini mencegah error "Invalid request (Unsupported SSL request)"
+    # Hanya redirect jika HTTP_HOST valid dan request benar-benar HTTPS
+    RewriteCond %{HTTPS} on [OR]
+    RewriteCond %{SERVER_PORT} ^443$
+    RewriteCond %{HTTP_HOST} ^(.+)$
+    RewriteRule ^(.*)$ http://%1%{REQUEST_URI} [R=301,L]
+    
+    # KONFIGURASI HOSTING - Subfolder
+    # Contoh: https://domain.com/eraportmhs atau http://IP:PORT/eraportmhs
+    
+    # Ganti "eraportmhs" dengan nama folder aplikasi Anda
+    RewriteBase /eraportmhs/
+    
+    # Skip jika sudah di folder public (untuk menghindari loop)
+    RewriteCond %{REQUEST_URI} ^/eraportmhs/public/
+    RewriteRule ^(.*)$ - [L]
+    
+    # Skip jika file yang diminta ada (CSS, JS, images, dll)
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^(.*)$ - [L]
+    
+    # Skip jika direktori yang diminta ada
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^(.*)$ - [L]
+    
+    # Redirect semua request lainnya ke folder public
+    # Menggunakan REQUEST_URI untuk kompatibilitas dengan IP lokal dan IP publik
+    RewriteCond %{REQUEST_URI} !^/eraportmhs/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

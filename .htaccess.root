@@ -1,0 +1,17 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Konfigurasi untuk aplikasi di ROOT domain
+    # Contoh: https://domain.com atau https://eraport.domain.com
+    # 
+    # Cara penggunaan:
+    # 1. Rename file ini menjadi .htaccess
+    # 2. Pastikan document root mengarah ke folder "public"
+    # 3. Atau uncomment baris di bawah ini jika document root di folder root aplikasi
+    
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+

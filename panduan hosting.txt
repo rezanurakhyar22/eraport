@@ -1,0 +1,39 @@
+File dan folder untuk hosting sudah dibuat. Ringkasan:
+File yang dibuat
+1. File konfigurasi .htaccess
+.htaccess — konfigurasi utama (default untuk subfolder)
+.htaccess.root — untuk root domain/subdomain
+.htaccess.subfolder — untuk subfolder hosting
+public/.htaccess — konfigurasi Laravel di folder public (dengan security headers)
+2. File entry point
+index.php — fallback entry point di root (redirect ke public)
+public/index.php — entry point Laravel (sudah ada, diperbarui)
+3. File konfigurasi environment
+.env.example — template file .env untuk hosting
+4. File dokumentasi
+HOSTING_SETUP.md — panduan setup hosting
+README_HOSTING.md — quick start guide
+DEPLOYMENT_CHECKLIST.md — checklist deployment
+5. Script helper
+setup_hosting.php — script PHP untuk setup otomatis
+Cara penggunaan
+Untuk hosting di subfolder (contoh: https://domain.com/eraportmhs):
+File .htaccess sudah dikonfigurasi untuk subfolder
+Edit file .htaccess dan ganti eraportmhs dengan nama folder aplikasi Anda
+Atau gunakan file .htaccess.subfolder dan rename menjadi .htaccess
+Untuk hosting di root domain/subdomain (contoh: https://eraport.domain.com):
+Copy file .htaccess.root menjadi .htaccess:
+   cp .htaccess.root .htaccess
+Pastikan document root mengarah ke folder public
+Atau gunakan script otomatis:
+php setup_hosting.php
+Langkah selanjutnya
+Upload semua file ke hosting
+Pilih file .htaccess yang sesuai dengan tipe hosting Anda
+Buat file .env dari .env.example dan sesuaikan konfigurasi
+Import database dari file raport_mhs.sql
+Jalankan perintah:
+   composer install --optimize-autoloader --no-dev   php artisan key:generate   php artisan config:cache   php artisan route:cache   php artisan view:cache
+Set permissions:
+   chmod -R 755 storage bootstrap/cache
+Semua file sudah siap untuk hosting. Lihat HOSTING_SETUP.md untuk panduan lengkap.
